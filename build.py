@@ -8,8 +8,10 @@
 dist/index.html       page with inline CSS, the shade database and JS. Its Content-Security-Policy
                       allows only its own inline script (pinned by SHA-256) and no network access
                       at all, so the browser enforces "nothing leaves this phone".
-dist/LICENSE          GNU AGPL v3
-dist/DATA-SOURCES.md  where every shade colour came from, and its licence
+dist/LICENSE, LICENSE.txt                  GNU AGPL v3
+dist/DATA-SOURCES.md, DATA-SOURCES.txt    where every shade colour came from, and its licence
+                                          (.txt copies because the host serves .md and
+                                          extensionless files as downloads, not text)
 """
 import argparse
 import base64
@@ -112,6 +114,8 @@ def main() -> None:
     (out / 'index.html').write_text(html, encoding='utf-8', newline='\n')
     shutil.copy2(ROOT / 'LICENSE', out / 'LICENSE')
     shutil.copy2(ROOT / 'DATA-SOURCES.md', out / 'DATA-SOURCES.md')
+    shutil.copy2(ROOT / 'LICENSE', out / 'LICENSE.txt')
+    shutil.copy2(ROOT / 'DATA-SOURCES.md', out / 'DATA-SOURCES.txt')
     total = sum(p.stat().st_size for p in out.rglob('*') if p.is_file())
     print(f'build: -> {out} (index.html {len(html.encode()):,} bytes, {total:,} bytes total)')
 

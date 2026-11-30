@@ -229,8 +229,8 @@ def test_about_names_the_data_source_and_code(watched):
     page.click('#about summary')
     assert 'The Pudding' in page.text_content('#srcText')
     hrefs = page.eval_on_selector_all('#about a', 'els => els.map(e => e.getAttribute("href"))')
-    assert REPO_URL in hrefs and 'LICENSE' in hrefs and 'DATA-SOURCES.md' in hrefs
-    for rel in ('LICENSE', 'DATA-SOURCES.md'):
+    assert REPO_URL in hrefs and 'LICENSE.txt' in hrefs and 'DATA-SOURCES.txt' in hrefs
+    for rel in ('LICENSE.txt', 'DATA-SOURCES.txt'):
         resp = page.request.get(watched.base + rel)
         assert resp.ok, rel
     no_overflow(page)

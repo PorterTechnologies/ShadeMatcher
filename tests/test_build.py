@@ -54,5 +54,5 @@ def test_build_pins_its_only_script(tmp_path):
     assert f"'sha256-{digest}'" in csp
     assert "default-src 'none'" in csp
     assert 'connect-src' not in csp or "connect-src 'none'" in csp
-    for f in ('LICENSE', 'DATA-SOURCES.md'):
+    for f in ('LICENSE', 'LICENSE.txt', 'DATA-SOURCES.md', 'DATA-SOURCES.txt'):
         assert (tmp_path / f).is_file()

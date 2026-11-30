@@ -38,7 +38,7 @@ To add a line, add it to `data/lines.json` with its brand's light-to-dark order 
 The build needs only Python 3.10+.
 
 ```
-python build.py          # dist/: index.html, LICENSE, DATA-SOURCES.md
+python build.py          # dist/: index.html, LICENSE(.txt), DATA-SOURCES(.md/.txt)
 ```
 
 ```

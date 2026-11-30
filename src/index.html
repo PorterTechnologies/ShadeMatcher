@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- ShadeMatcher · Copyright (C) 2026 Porter Tech LLC · AGPL-3.0-or-later · source: https://github.com/PorterTechnologies/ShadeMatcher --><!--@BUILD-->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--@CSP-->
+<meta name="referrer" content="no-referrer">
+<title>ShadeMatcher · find your foundation shade in another brand</title>
+<meta name="description" content="Tell ShadeMatcher the foundation shade you wear and it finds the closest shades in other brands. Brand-neutral, no account, nothing leaves your phone.">
+<meta name="theme-color" content="#121316">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23121316'/%3E%3Cpath d='M16 4a12 12 0 0 0 0 24z' fill='%23f1c9a5'/%3E%3Cpath d='M16 4a12 12 0 0 1 0 24z' fill='%239b6440'/%3E%3C/svg%3E">
+<style>
+/*@STYLES*/
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap topin">
+ <a class="brand" href="#"><i aria-hidden="true"></i>ShadeMatcher</a>
+ <a class="minelink" href="#mine-sec">My shades <b id="mineN"></b></a>
+</div></header>
+
+<main class="wrap">
+ <section class="lead">
+  <h1>Wear one foundation? Find your shade in another.</h1>
+  <p class="sub">Pick the shade you wear now. ShadeMatcher compares its colour with <span id="lineCount">every</span> foundation line it knows and shows the closest shades. Nothing you pick leaves this phone.</p>
+ </section>
+
+ <section class="panel" aria-labelledby="from-h">
+  <h2 id="from-h"><span class="step">1</span>The shade you wear</h2>
+  <div class="fields">
+   <label class="f">Foundation<select id="fromLine"></select></label>
+   <label class="f">Shade<select id="fromShade"></select></label>
+  </div>
+  <div class="card" id="fromCard" aria-live="polite"></div>
+ </section>
+
+ <section class="panel" aria-labelledby="to-h">
+  <h2 id="to-h"><span class="step">2</span>Find it in</h2>
+  <div class="fields">
+   <label class="f">Foundation<select id="toLine"></select></label>
+   <label class="chk"><input type="checkbox" id="prefUT"> Prefer the same undertone</label>
+  </div>
+  <div id="results" aria-live="polite"></div>
+  <p class="caveat">These are a shortlist, not a guarantee. The colours come from retailer swatch photos, so test your top pick on your jaw in daylight before you buy.</p>
+ </section>
+
+ <section class="panel" id="mine-sec" aria-labelledby="mine-h">
+  <h2 id="mine-h">My shades</h2>
+  <p class="sub small">Saved on this device only. Tap one to match from it.</p>
+  <ul class="mine" id="mine"></ul>
+ </section>
+
+ <details class="about" id="about">
+  <summary>Where the colours come from</summary>
+  <div class="aboutin">
+   <p>Every shade is stored as a CIELAB colour, and matches are ranked by ΔE2000, the standard measure of how different two colours look to the eye. Under 2 is very close; over 7 is a rough match.</p>
+   <p id="srcText"></p>
+   <p>ShadeMatcher drops swatches whose photo was white, grey or reused for several shades. It also evens out each line's lightness against the brand's own light-to-dark numbering, because one product photo is noisier than the brand's order. Brands also reformulate and rename shades, so a shade you own may be missing or slightly different.</p>
+   <p><b>Privacy.</b> No account, no cookies, no analytics. The page makes no network requests at all after it loads, and its Content-Security-Policy makes the browser enforce that. Your saved shades stay in this browser's local storage.</p>
+   <p>ShadeMatcher is free software under the GNU AGPL v3, made by Porter Tech LLC. <a href="https://github.com/PorterTechnologies/ShadeMatcher" rel="noopener noreferrer">Source code</a> · <a href="LICENSE">Licence</a> · <a href="DATA-SOURCES.md">Data sources</a></p>
+  </div>
+ </details>
+</main>
+<footer class="foot wrap">ShadeMatcher is not affiliated with any brand it lists. Brand and product names belong to their owners.</footer>
+<script>
+/*@SCRIPT*/
+</script>
+</body>
+</html>
